@@ -1,0 +1,231 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+}
+
+/* 爱心动画 */
+.heart-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heart {
+    position: relative;
+    width: 100px;
+    height: 90px;
+    margin: 0 auto;
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart:before,
+.heart:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 52px;
+    height: 80px;
+    border-radius: 50px 50px 0 0;
+    background: #ff3366;
+}
+
+.heart:before {
+    left: 0;
+    transform: rotate(-45deg);
+    transform-origin: 100% 100%;
+}
+
+.heart:after {
+    left: 50px;
+    transform: rotate(45deg);
+    transform-origin: 0 100%;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+    14% {
+        transform: scale(1.3);
+    }
+    28% {
+        transform: scale(1);
+    }
+    42% {
+        transform: scale(1.3);
+    }
+    70% {
+        transform: scale(1);
+    }
+}
+
+/* 信件容器 */
+.letter-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 2px solid #fff;
+    text-align: center;
+}
+
+.letter-container h1 {
+    color: #ff3366;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.letter-text {
+    margin-bottom: 20px;
+    line-height: 1.8;
+    font-size: 1.1em;
+    color: #555;
+    text-align: left;
+}
+
+/* 问题区域 */
+.question-container {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px dashed #ddd;
+}
+
+.question {
+    font-size: 1.3em;
+    color: #ff3366;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-yes {
+    background: #ff3366;
+    color: white;
+}
+
+.btn-yes:hover {
+    background: #e62958;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(255, 51, 102, 0.3);
+}
+
+.btn-no {
+    background: #f0f0f0;
+    color: #666;
+    position: relative;
+}
+
+.btn-no:hover {
+    background: #e0e0e0;
+}
+
+/* 庆祝效果 */
+.celebration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff3366;
+    border-radius: 50%;
+    opacity: 0;
+    animation: confettiFall 3s ease-in-out;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .letter-container {
+        padding: 30px 20px;
+    }
+    
+    .letter-container h1 {
+        font-size: 2em;
+    }
+    
+    .letter-text {
+        font-size: 1em;
+    }
+    
+    .heart {
+        width: 80px;
+        height: 72px;
+    }
+    
+    .heart:before,
+    .heart:after {
+        width: 42px;
+        height: 64px;
+    }
+    
+    .heart:after {
+        left: 42px;
+    }
+    
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 200px;
+    }
+}
